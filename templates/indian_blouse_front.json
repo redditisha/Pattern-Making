@@ -1,0 +1,195 @@
+{
+  "name": "Indian Blouse Front",
+  "version": "1.0",
+  "description": "Front bodice of a basic Indian blouse with bust dart and shoulder dart, derived from neck/shoulder/bust measurements.",
+  "measurements": {
+    "neck_round": 39,
+    "shoulder": 11.5,
+    "bust_round": 89,
+    "bust_width": 19,
+    "bust_height_nbp": 24
+  },
+  "points": [
+    {
+      "name": "A",
+      "x": "0",
+      "y": "0",
+      "construction": false,
+      "note": "Origin"
+    },
+    {
+      "name": "B",
+      "x": "0",
+      "y": "10",
+      "construction": false,
+      "note": "Neckline centre front"
+    },
+    {
+      "name": "G",
+      "x": "0",
+      "y": "B.y + 7.5",
+      "construction": true,
+      "note": "Chest line guide"
+    },
+    {
+      "name": "H",
+      "x": "0",
+      "y": "G.y + 7.5",
+      "construction": true,
+      "note": "Bust line guide"
+    },
+    {
+      "name": "J",
+      "x": "0",
+      "y": "H.y + 15",
+      "construction": true,
+      "note": "Waist line guide"
+    },
+    {
+      "name": "I",
+      "x": "bust_width / 2",
+      "y": "H.y",
+      "construction": false,
+      "note": "Half bust-width at bust line"
+    },
+    {
+      "name": "C0",
+      "x": "neck_round / 6 + 0.5",
+      "y": "B.y",
+      "construction": true,
+      "note": "Shoulder-neck point (pre-rotation)"
+    },
+    {
+      "name": "D0",
+      "x": "C0.x",
+      "y": "C0.y - (neck_round / 6 + 1)",
+      "construction": true,
+      "note": "Neck depth point (pre-rotation)"
+    },
+    {
+      "name": "E0",
+      "x": "C0.x",
+      "y": "(C0.y + D0.y) / 2",
+      "construction": true,
+      "note": "Midpoint of neck line segment (used for shoulder pivot)"
+    },
+    {
+      "name": "F0",
+      "x": "E0.x + sqrt(shoulder ^ 2 - (D0.y - E0.y) ^ 2)",
+      "y": "E0.y",
+      "construction": true,
+      "note": "Shoulder end point (pre-rotation). Third vertex of right triangle: hypotenuse=shoulder, base=D0-E0."
+    },
+    {
+      "name": "O",
+      "x": "bust_width / 2",
+      "y": "B.y + sqrt(bust_height_nbp ^ 2 - (bust_width / 2) ^ 2)",
+      "construction": false,
+      "note": "Bust point (dart apex). Intersection of circle r=bust_height_nbp from B with the bust-width vertical."
+    },
+    {
+      "name": "dp1_0",
+      "x": "F0.x + (D0.x - F0.x) * 2 / dist2(D0.x, D0.y, F0.x, F0.y)",
+      "y": "F0.y + (D0.y - F0.y) * 2 / dist2(D0.x, D0.y, F0.x, F0.y)",
+      "construction": true,
+      "note": "First bust-dart leg, 2cm from F0 toward D0 (pre-rotation)"
+    },
+    {
+      "name": "dp2_0",
+      "x": "F0.x + (D0.x - F0.x) * (2 + bust_round / 20) / dist2(D0.x, D0.y, F0.x, F0.y)",
+      "y": "F0.y + (D0.y - F0.y) * (2 + bust_round / 20) / dist2(D0.x, D0.y, F0.x, F0.y)",
+      "construction": true,
+      "note": "Second bust-dart leg, 2+bust/20 cm from F0 toward D0 (pre-rotation)"
+    },
+    {
+      "name": "dp3",
+      "x": "bust_round / 20",
+      "y": "B.y",
+      "construction": false,
+      "note": "Shoulder dart opening point on shoulder line"
+    },
+    {
+      "name": "th1",
+      "x": "dartAngle(dp1_0.x, dp1_0.y, dp2_0.x, dp2_0.y, O.x, O.y)",
+      "y": "0",
+      "construction": true,
+      "note": "Rotation angle (rad) to close bust dart: rotates dp1_0 onto dp2_0 about O. x holds the angle."
+    },
+    {
+      "name": "F1",
+      "x": "rotX(F0.x, F0.y, O.x, O.y, th1.x)",
+      "y": "rotY(F0.x, F0.y, O.x, O.y, th1.x)",
+      "construction": true,
+      "note": "F0 after closing bust dart (intermediate)"
+    },
+    {
+      "name": "dp1_1",
+      "x": "rotX(dp1_0.x, dp1_0.y, O.x, O.y, th1.x)",
+      "y": "rotY(dp1_0.x, dp1_0.y, O.x, O.y, th1.x)",
+      "construction": true,
+      "note": "dp1_0 after closing bust dart (intermediate)"
+    },
+    {
+      "name": "th2",
+      "x": "dartAngle(B.x, B.y, dp3.x, dp3.y, O.x, O.y)",
+      "y": "0",
+      "construction": true,
+      "note": "Rotation angle (rad) to close shoulder dart: rotates B onto dp3 about O."
+    },
+    {
+      "name": "C",
+      "x": "rotX(C0.x, C0.y, O.x, O.y, th2.x)",
+      "y": "rotY(C0.x, C0.y, O.x, O.y, th2.x)",
+      "construction": false,
+      "note": "Shoulder-neck point (final position)"
+    },
+    {
+      "name": "D",
+      "x": "rotX(D0.x, D0.y, O.x, O.y, th2.x)",
+      "y": "rotY(D0.x, D0.y, O.x, O.y, th2.x)",
+      "construction": false,
+      "note": "Neck depth point (final position)"
+    },
+    {
+      "name": "E",
+      "x": "rotX(E0.x, E0.y, O.x, O.y, th2.x)",
+      "y": "rotY(E0.x, E0.y, O.x, O.y, th2.x)",
+      "construction": true,
+      "note": "Shoulder midpoint (final position)"
+    },
+    {
+      "name": "F",
+      "x": "rotX(F1.x, F1.y, O.x, O.y, th2.x)",
+      "y": "rotY(F1.x, F1.y, O.x, O.y, th2.x)",
+      "construction": false,
+      "note": "Shoulder end point (final position, after both dart closings)"
+    },
+    {
+      "name": "dp1",
+      "x": "rotX(dp1_1.x, dp1_1.y, O.x, O.y, th2.x)",
+      "y": "rotY(dp1_1.x, dp1_1.y, O.x, O.y, th2.x)",
+      "construction": false,
+      "note": "Bust dart leg 1 (final position)"
+    },
+    {
+      "name": "dp2",
+      "x": "rotX(dp2_0.x, dp2_0.y, O.x, O.y, th2.x)",
+      "y": "rotY(dp2_0.x, dp2_0.y, O.x, O.y, th2.x)",
+      "construction": false,
+      "note": "Bust dart leg 2 (final position)"
+    }
+  ],
+  "lines": [
+    { "from": "B",    "to": "C",    "construction": false, "note": "Shoulder seam (neck to shoulder)" },
+    { "from": "C",    "to": "D",    "construction": false, "note": "Neckline" },
+    { "from": "E",    "to": "F",    "construction": false, "note": "Shoulder seam (upper)" },
+    { "from": "dp2",  "to": "O",    "construction": false, "note": "Bust dart seam (final)" },
+    { "from": "dp1",  "to": "O",    "construction": false, "note": "Bust dart seam (other leg, final)" },
+    { "from": "D0",   "to": "F0",   "construction": true,  "note": "Pre-rotation dart line (construction)" },
+    { "from": "dp1_0","to": "O",    "construction": true,  "note": "Pre-rotation bust dart leg 1" },
+    { "from": "dp2_0","to": "O",    "construction": true,  "note": "Pre-rotation bust dart leg 2" },
+    { "from": "H",    "to": "I",    "construction": true,  "note": "Bust line (construction guide)" },
+    { "from": "O",    "to": "B",    "construction": true,  "note": "Bust height reference" },
+    { "from": "O",    "to": "I",    "construction": true,  "note": "Bust width reference" }
+  ]
+}
